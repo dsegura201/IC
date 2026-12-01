@@ -66,7 +66,3 @@ Necesitas [CLIPS](https://www.clipsrules.net/) (probado con la versión 6.4). Po
 El orden de carga importa. Cada carpeta explica en su memoria cómo lanzar su práctica.
 
 ---
-
-<p align="center">
-  <b>David Segura Sánchez</b> · <a href="https://github.com/dsegura201">@dsegura201</a>
-</p>
