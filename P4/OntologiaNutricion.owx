@@ -1,0 +1,632 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.ugr.es/nutricion"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.ugr.es/nutricion">
+    <Prefix name="" IRI="http://www.semanticweb.org/david/ontologies/2026/5/untitled-ontology-2/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="nutricion" IRI="http://www.ugr.es/nutricion#"/>
+    <Declaration>
+        <Class IRI="#Cliente"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DietaEquilibrada"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#GanarMusculo"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Ingrediente"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MantenerPeso"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Nutriente"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Objetivo"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PerderPeso"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PerfilAdelgazamiento"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PerfilNutricional"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Receta"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RecetaLigera"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RecetaRapida"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RecetaSaludableRapida"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#alergicoA"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#contieneNutriente"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#prefiere"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#recomendadaA"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#tieneIngrediente"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#tieneObjetivo"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#tienePerfil"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#calorias"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#cantidad"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#edad"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nombre"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#peso"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#tiempo"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#tipo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Carbohidrato"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Ensalada"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Fibra"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Harina"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Juan"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Lechuga"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Maria"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PerfilJuan"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PerfilMaria"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Pollo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PolloPlancha"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Proteina"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Tomate"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#objDietaEquilibrada"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#objGanarMusculo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#objMantenerPeso"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#objPerderPeso"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#PerfilAdelgazamiento"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#PerfilNutricional"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#tieneObjetivo"/>
+                <Class IRI="#PerderPeso"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#RecetaLigera"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Receta"/>
+            <DataSomeValuesFrom>
+                <DataProperty IRI="#calorias"/>
+                <DatatypeRestriction>
+                    <Datatype abbreviatedIRI="xsd:decimal"/>
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">200</Literal>
+                    </FacetRestriction>
+                </DatatypeRestriction>
+            </DataSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#RecetaRapida"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Receta"/>
+            <DataSomeValuesFrom>
+                <DataProperty IRI="#tiempo"/>
+                <DatatypeRestriction>
+                    <Datatype abbreviatedIRI="xsd:decimal"/>
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">15</Literal>
+                    </FacetRestriction>
+                </DatatypeRestriction>
+            </DataSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#RecetaSaludableRapida"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#RecetaLigera"/>
+            <Class IRI="#RecetaRapida"/>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <SubClassOf>
+        <Class IRI="#DietaEquilibrada"/>
+        <Class IRI="#Objetivo"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#GanarMusculo"/>
+        <Class IRI="#Objetivo"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MantenerPeso"/>
+        <Class IRI="#Objetivo"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PerderPeso"/>
+        <Class IRI="#Objetivo"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PerfilAdelgazamiento"/>
+        <Class IRI="#PerfilNutricional"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Receta"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#tieneIngrediente"/>
+            <Class IRI="#Ingrediente"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RecetaLigera"/>
+        <Class IRI="#Receta"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RecetaRapida"/>
+        <Class IRI="#Receta"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <Class IRI="#Nutriente"/>
+        <NamedIndividual IRI="#Carbohidrato"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Receta"/>
+        <NamedIndividual IRI="#Ensalada"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Nutriente"/>
+        <NamedIndividual IRI="#Fibra"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Harina"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Cliente"/>
+        <NamedIndividual IRI="#Juan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Lechuga"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Cliente"/>
+        <NamedIndividual IRI="#Maria"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PerfilNutricional"/>
+        <NamedIndividual IRI="#PerfilJuan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PerfilNutricional"/>
+        <NamedIndividual IRI="#PerfilMaria"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Pollo"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Receta"/>
+        <NamedIndividual IRI="#PolloPlancha"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Nutriente"/>
+        <NamedIndividual IRI="#Proteina"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Tomate"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#DietaEquilibrada"/>
+        <NamedIndividual IRI="#objDietaEquilibrada"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#GanarMusculo"/>
+        <NamedIndividual IRI="#objGanarMusculo"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#MantenerPeso"/>
+        <NamedIndividual IRI="#objMantenerPeso"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PerderPeso"/>
+        <NamedIndividual IRI="#objPerderPeso"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tieneIngrediente"/>
+        <NamedIndividual IRI="#Ensalada"/>
+        <NamedIndividual IRI="#Lechuga"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tieneIngrediente"/>
+        <NamedIndividual IRI="#Ensalada"/>
+        <NamedIndividual IRI="#Tomate"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneNutriente"/>
+        <NamedIndividual IRI="#Harina"/>
+        <NamedIndividual IRI="#Carbohidrato"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tienePerfil"/>
+        <NamedIndividual IRI="#Juan"/>
+        <NamedIndividual IRI="#PerfilJuan"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneNutriente"/>
+        <NamedIndividual IRI="#Lechuga"/>
+        <NamedIndividual IRI="#Fibra"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tienePerfil"/>
+        <NamedIndividual IRI="#Maria"/>
+        <NamedIndividual IRI="#PerfilMaria"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#prefiere"/>
+        <NamedIndividual IRI="#PerfilJuan"/>
+        <NamedIndividual IRI="#Pollo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tieneObjetivo"/>
+        <NamedIndividual IRI="#PerfilJuan"/>
+        <NamedIndividual IRI="#objGanarMusculo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#alergicoA"/>
+        <NamedIndividual IRI="#PerfilMaria"/>
+        <NamedIndividual IRI="#Harina"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#prefiere"/>
+        <NamedIndividual IRI="#PerfilMaria"/>
+        <NamedIndividual IRI="#Tomate"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tieneObjetivo"/>
+        <NamedIndividual IRI="#PerfilMaria"/>
+        <NamedIndividual IRI="#objPerderPeso"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneNutriente"/>
+        <NamedIndividual IRI="#Pollo"/>
+        <NamedIndividual IRI="#Proteina"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tieneIngrediente"/>
+        <NamedIndividual IRI="#PolloPlancha"/>
+        <NamedIndividual IRI="#Pollo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneNutriente"/>
+        <NamedIndividual IRI="#Tomate"/>
+        <NamedIndividual IRI="#Fibra"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#cantidad"/>
+        <NamedIndividual IRI="#Carbohidrato"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">40</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Carbohidrato"/>
+        <Literal>Carbohidrato</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#calorias"/>
+        <NamedIndividual IRI="#Ensalada"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">150</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Ensalada"/>
+        <Literal>Ensalada</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tiempo"/>
+        <NamedIndividual IRI="#Ensalada"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">10</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tipo"/>
+        <NamedIndividual IRI="#Ensalada"/>
+        <Literal>Ligera</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#cantidad"/>
+        <NamedIndividual IRI="#Fibra"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">15</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Fibra"/>
+        <Literal>Fibra</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Harina"/>
+        <Literal>Harina</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#edad"/>
+        <NamedIndividual IRI="#Juan"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">22</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Juan"/>
+        <Literal>Juan</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#peso"/>
+        <NamedIndividual IRI="#Juan"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">75</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Lechuga"/>
+        <Literal>Lechuga</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#edad"/>
+        <NamedIndividual IRI="#Maria"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">45</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Maria"/>
+        <Literal>Maria</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#peso"/>
+        <NamedIndividual IRI="#Maria"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">65</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Pollo"/>
+        <Literal>Pollo</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#calorias"/>
+        <NamedIndividual IRI="#PolloPlancha"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">300</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#PolloPlancha"/>
+        <Literal>PolloPlancha</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tiempo"/>
+        <NamedIndividual IRI="#PolloPlancha"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">20</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#tipo"/>
+        <NamedIndividual IRI="#PolloPlancha"/>
+        <Literal>Principal</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#cantidad"/>
+        <NamedIndividual IRI="#Proteina"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">30</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Proteina"/>
+        <Literal>Proteina</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombre"/>
+        <NamedIndividual IRI="#Tomate"/>
+        <Literal>Tomate</Literal>
+    </DataPropertyAssertion>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#tieneObjetivo"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#tienePerfil"/>
+    </FunctionalObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#alergicoA"/>
+        <Class IRI="#PerfilNutricional"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#contieneNutriente"/>
+        <Class IRI="#Ingrediente"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#prefiere"/>
+        <Class IRI="#PerfilNutricional"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#recomendadaA"/>
+        <Class IRI="#Receta"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#tieneIngrediente"/>
+        <Class IRI="#Receta"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#tieneObjetivo"/>
+        <Class IRI="#PerfilNutricional"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#tienePerfil"/>
+        <Class IRI="#Cliente"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#alergicoA"/>
+        <Class IRI="#Ingrediente"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#contieneNutriente"/>
+        <Class IRI="#Nutriente"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#prefiere"/>
+        <Class IRI="#Ingrediente"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#recomendadaA"/>
+        <Class IRI="#Cliente"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#tieneIngrediente"/>
+        <Class IRI="#Ingrediente"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#tieneObjetivo"/>
+        <Class IRI="#Objetivo"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#tienePerfil"/>
+        <Class IRI="#PerfilNutricional"/>
+    </ObjectPropertyRange>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#calorias"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#cantidad"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#edad"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#nombre"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#peso"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#tiempo"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#tipo"/>
+    </FunctionalDataProperty>
+    <DataPropertyDomain>
+        <DataProperty IRI="#calorias"/>
+        <Class IRI="#Receta"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#cantidad"/>
+        <Class IRI="#Nutriente"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#edad"/>
+        <Class IRI="#Cliente"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#peso"/>
+        <Class IRI="#Cliente"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#tiempo"/>
+        <Class IRI="#Receta"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#tipo"/>
+        <Class IRI="#Receta"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#calorias"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#cantidad"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#edad"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nombre"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#peso"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#tiempo"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#tipo"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
