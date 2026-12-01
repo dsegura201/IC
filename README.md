@@ -1,10 +1,3 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/CLIPS-6.4-0ea5e9?style=for-the-badge" alt="CLIPS">
-  <img src="https://img.shields.io/badge/Prot%C3%A9g%C3%A9-Ontolog%C3%ADas-b91c1c?style=for-the-badge" alt="Protégé">
-  <img src="https://img.shields.io/badge/Factores%20de%20certeza-L%C3%B3gica%20difusa-7c3aed?style=for-the-badge" alt="Incertidumbre">
-  <img src="https://img.shields.io/badge/UGR-Inform%C3%A1tica%20y%20Mates-0f766e?style=for-the-badge" alt="UGR">
-</p>
-
 <h1 align="center">🧠 Ingeniería del Conocimiento · UGR</h1>
 
 <p align="center">
